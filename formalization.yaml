@@ -1,0 +1,173 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Linear-Multiplicity Rulers: Resolution of Gupta–O'Bryant (2026) Problem 7"
+  description: >-
+    Lean 4 formal proof resolving Problem 7 of Gupta & O'Bryant
+    (arXiv:2605.14229 v2, OEIS A392517) for all n >= 1, together with the
+    matching adjacent-gap lower bound. Matching the definitions and main
+    statement of google-deepmind/formal-conjectures
+    (FormalConjectures/Arxiv/2605.14229/LinearMultiplicityRulers.lean) under
+    the canonical ASCII namespace Arxiv2605_14229, we prove that for every
+    n >= 1 there exists an n-mark linear-multiplicity (LM) ruler A with 0 ∈ A
+    whose diameter A.sup id attains the exact adjacent-gap lower bound
+    gapLowerBound n (lm_diameter_attains_gap_bound), and conversely that every
+    LM ruler A with 0 ∈ A and 1 ≤ A.card satisfies gapLowerBound A.card ≤
+    A.sup id (lm_diameter_ge_gap_bound). The upper bound uses an explicit
+    two-case alternating high/low block gap construction, a formally proved-sound
+    base-2048 SWAR polynomial autocorrelation checker discharged via decide +kernel
+    for all 860 finite cases k = 2..41 (n = 2..861), and an unconditional
+    analytic proof across 7 difference regimes with 4-strip Abel summation for
+    all k >= 42.
+  authors:
+    - "Luke Ivers"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Luke Ivers"
+
+classification:
+  arxiv:
+    - "math.NT"
+    - "math.CO"
+  msc2020:
+    - "11B75"
+    - "05B10"
+
+sources:
+  - title: "Unconditional resolution of Gupta–O'Bryant (2026) Problem 7 on optimal diameters of linear-multiplicity rulers"
+    authors:
+      - "Luke Ivers"
+    type: "original-proof"
+    relationship: "other"
+    note: >-
+      Original self-contained Lean 4.36.0 proof resolving Problem 7 of
+      arXiv:2605.14229v2 (OEIS A392517) unconditionally for all n >= 1 via a
+      two-case alternating block permutation construction, sound packed
+      base-2048 SWAR kernel verification for k = 2..41 (decide +kernel, zero
+      native_decide), and an analytic 7-regime window-partition / 4-strip
+      Abel-summation proof for k >= 42, accompanied by an elementary duality
+      proof of the matching lower bound gapLowerBound A.card <= A.sup id.
+    license: "Apache-2.0"
+    author_endorsement: "participated"
+
+  - title: "Optimal Diameters of High Multiplicity g-Golomb Rulers"
+    authors:
+      - "Anirudh Gupta"
+      - "Kevin O'Bryant"
+    id: "https://arxiv.org/abs/2605.14229"
+    type: "preprint"
+    location: "arXiv:2605.14229v2 (May 2026), Problem 7; OEIS A392517"
+    relationship: "background"
+    note: >-
+      Source preprint introducing linear-multiplicity (LM) rulers, computing
+      the integer adjacent-gap lower bound (OEIS A392517), and posing Problem 7
+      asking whether this lower bound is attained for every n >= 1.
+    author_endorsement: "not-contacted"
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures"
+    relationship: "builds-on"
+    note: >-
+      The definitions differenceCount, IsLMRuler, and gapLowerBound and the
+      theorem statement lm_diameter_attains_gap_bound match
+      FormalConjectures/Arxiv/2605.14229/LinearMultiplicityRulers.lean verbatim
+      (exported under the canonical ASCII namespace Arxiv2605_14229).
+
+status:
+  scope: >-
+    Both advertised theorems in Challenge.lean
+    (Arxiv2605_14229.lm_diameter_attains_gap_bound and
+    Arxiv2605_14229.lm_diameter_ge_gap_bound) are proved in Solution.lean with
+    zero sorries, zero native_decide, zero custom axioms (standard Lean axioms
+    propext, Quot.sound, and Classical.choice only), and zero definition holes.
+    All 860 finite base cases k = 2..41 (n = 2..861) are verified inside the
+    Lean kernel via decide +kernel using a formally verified SWAR checker.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Gemini"
+        - "OpenAI Codex"
+        - "Anthropic Claude"
+      framework: "Google Antigravity"
+      tool_setup: >-
+        AI-assisted mathematical construction discovery, Lean 4.36.0
+        formalization against Mathlib v4.36.0, and independent dual cross-model
+        Lean 4.36.0 replay and mathematical audits under human direction.
+      cost:
+        wall_time: "1 day (2026-12-12)"
+        spend_usd: "subscription-based"
+        hardware: "local laptop (Apple Silicon) + API"
+      prompting_notes: >-
+        Targeted exact upstream FormalConjectures/Arxiv/2605.14229/LinearMultiplicityRulers.lean
+        definitions and statement with strict zero-sorry, zero-native_decide,
+        standard-axioms-only, and 6-kernel comparator verification gates, plus
+        dual independent replay audits (Codex and Claude).
+  spend_usd: "subscription-based"
+  notes: >-
+    Luke Ivers directed problem selection, verification criteria, provenance
+    checks, and repository packaging. AI agents assisted with construction
+    discovery, Lean 4.36.0 formalization, and independent cross-model replay
+    audits (Codex and Claude). Both theorems passed zero-warning lake build,
+    leanchecker, leanexport + nanoda_bin, and all 6 lake comparator --paranoid
+    verifier checks (Lean default, leanchecker-paranoid, lean4lean, nanoda_bin,
+    con-leche, and con-ron).
+
+fidelity:
+  divergences: >-
+    No mathematical divergences. The definitions differenceCount, IsLMRuler,
+    and gapLowerBound and the theorem type of lm_diameter_attains_gap_bound in
+    Challenge.lean match upstream
+    FormalConjectures/Arxiv/2605.14229/LinearMultiplicityRulers.lean verbatim.
+    Packaging-only structural differences from upstream: Challenge.lean uses
+    Lean's module/@[expose] public section syntax, imports minimal Mathlib
+    Finset/Interval modules instead of FormalConjecturesUtil, omits
+    FormalConjectures @[category ...] metadata attributes, uses the canonical
+    ASCII namespace Arxiv2605_14229 to satisfy Palomar's comparator naming
+    rules, additionally exports the matching lower bound
+    lm_diameter_ge_gap_bound for two-sided optimality completeness, and targets
+    Lean/Mathlib v4.36.0.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Luke Ivers"
+  notes: >-
+    Passed dual independent Lean 4.36.0 replay and mathematical audits across
+    two AI model families (OpenAI Codex and Anthropic Claude) against
+    arXiv:2605.14229v2 and live google-deepmind/formal-conjectures. Mechanically
+    verified with scripts/check-lean-sources.py, scripts/validate-formalization.rb,
+    zero-warning lake build, leanchecker, leanexport + nanoda_bin, and lake
+    comparator --paranoid across all 6 verifier checks / 5 distinct kernels
+    (Lean default + leanchecker-paranoid, lean4lean, nanoda_bin, con-leche,
+    con-ron).
+
+alignment:
+  namespace: "Arxiv2605_14229"
+  statements:
+    - source: "Gupta–O'Bryant (2026), arXiv:2605.14229v2, Problem 7 (OEIS A392517)"
+      lean: "Arxiv2605_14229.lm_diameter_attains_gap_bound"
+      module: "Solution"
+      status: "proved"
+      note: >-
+        Newly resolved open problem: proves unconditionally that for every
+        n >= 1 there is an n-mark LM ruler A with 0 ∈ A and diameter equal to
+        gapLowerBound n.
+    - source: "Gupta–O'Bryant (2026), arXiv:2605.14229v2, adjacent-gap lower bound"
+      lean: "Arxiv2605_14229.lm_diameter_ge_gap_bound"
+      module: "Solution"
+      status: "proved"
+      note: >-
+        Matching lower bound proving gapLowerBound A.card <= A.sup id for every
+        LM ruler A with 0 ∈ A and 1 <= A.card, establishing exact optimality.
+
+acknowledgements: >-
+  Thanks to Anirudh Gupta and Kevin O'Bryant for posing Problem 7 in
+  arXiv:2605.14229, to the google-deepmind/formal-conjectures contributors for
+  formalizing the benchmark statement, to the Lean 4 and Mathlib communities,
+  and to the Palomar Registry maintainers.

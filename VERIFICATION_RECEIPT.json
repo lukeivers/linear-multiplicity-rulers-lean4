@@ -1,0 +1,177 @@
+{
+  "ok": true,
+  "date_utc": "2026-12-13",
+  "package": "LinearMultiplicityRulers",
+  "problem": "Gupta & O'Bryant (2026), arXiv:2605.14229v2, Problem 7 (OEIS A392517)",
+  "source_proof_sha256": "8d767891bbfea3b14d8eafac38b14552e3b045e2b10732f6ed61bafe9711444d",
+  "lean_toolchain": "leanprover/lean4:v4.36.0",
+  "mathlib_rev": "v4.36.0",
+  "mathlib_commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "challenge_file": {
+    "path": "Challenge.lean",
+    "lines": 49,
+    "bytes": 1998,
+    "sha256": "6cb08ea197aa2d125f8a12a104e32d4321e8eda083de21968f918dcfc1738504",
+    "is_module": true,
+    "imports": [
+      "Init",
+      "Mathlib.Data.Finset.Card",
+      "Mathlib.Data.Finset.Lattice.Fold",
+      "Mathlib.Order.Interval.Finset.Nat"
+    ],
+    "mathlib_only_imports": true,
+    "defs_byte_identical_with_LinearMultiplicityRulers_Defs": true
+  },
+  "verified_theorems": [
+    "Arxiv2605_14229.lm_diameter_attains_gap_bound",
+    "Arxiv2605_14229.lm_diameter_ge_gap_bound"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "axioms_observed": {
+    "Arxiv2605_14229.lm_diameter_attains_gap_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Arxiv2605_14229.lm_diameter_ge_gap_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "local_checks": {
+    "lake_build": {
+      "exit_code": 0,
+      "jobs": 6384,
+      "duration_s": 244,
+      "warnings_on_LinearMultiplicityRulers_and_Solution": 0,
+      "expected_sorry_warnings_on_Challenge": 2
+    },
+    "leanchecker": {
+      "command": "lake env leanchecker Solution",
+      "exit_code": 0,
+      "duration_s": 12,
+      "status": "accepted"
+    },
+    "lake_comparator_paranoid": {
+      "command": "lake comparator --config comparator.json --paranoid --inadvisably-no-sandbox",
+      "exit_code": 0,
+      "duration_s": 5274,
+      "verdict": "Your solution is okay!",
+      "kernels": {
+        "lean_default": "accepted",
+        "lean_paranoid": "accepted",
+        "lean4lean": "accepted (checked 10830 declarations)",
+        "nanoda": "accepted",
+        "con_leche": "accepted (10829 declarations --verified)",
+        "con_ron": "accepted (10829 declarations --verified)"
+      }
+    },
+    "leanexport_nanoda_standalone": {
+      "exporter": "lean4export 3.1.0",
+      "ndjson_lines": 2274693,
+      "checker": "nanoda_bin 0.4.17",
+      "unpermitted_axiom_hard_error": true,
+      "exit_code": 0,
+      "duration_s": 105,
+      "output": "Checked 11636 declarations with no typechecker errors"
+    },
+    "safe_verify": {
+      "executed": false,
+      "note": "safe_verify binary is not installed in this local environment"
+    },
+    "palomar_scripts": {
+      "check_lean_sources_py": {
+        "exit_code": 0,
+        "output": ""
+      },
+      "validate_formalization_rb": {
+        "exit_code": 0,
+        "output": "formalization.yaml contains no TEMPLATE values"
+      }
+    },
+    "pii_and_path_audit": {
+      "users_path_hits": 0,
+      "username_hits": 0,
+      "guillemet_hits_in_lean_and_comparator": 0
+    }
+  },
+  "files": {
+    ".gitignore": {
+      "bytes": 44,
+      "sha256": "47ac28a9cfa4ef516f31f47be1b3e5978fc61906db09dada6dbc87ec72dbc34a"
+    },
+    "Challenge.lean": {
+      "bytes": 1998,
+      "sha256": "6cb08ea197aa2d125f8a12a104e32d4321e8eda083de21968f918dcfc1738504"
+    },
+    "LICENSE": {
+      "bytes": 11357,
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+    },
+    "LinearMultiplicityRulers/Defs.lean": {
+      "bytes": 979,
+      "sha256": "99c3c8d3d2afe5dd74cd15021a6c35979ef7cbd30f27f7093185cd61c5aa76fb"
+    },
+    "LinearMultiplicityRulers/LowerBound.lean": {
+      "bytes": 17049,
+      "sha256": "f3af216bd4a21006977fd64d51c5b5688f99dd4f37fd062fc38028eebd6dc726"
+    },
+    "LinearMultiplicityRulers/Proof.lean": {
+      "bytes": 333221,
+      "sha256": "4d81887e72281e7f93a4d86229b8e3928ae7da4387255a96cda00c6f63f98f39"
+    },
+    "LinearMultiplicityRulers.lean": {
+      "bytes": 147,
+      "sha256": "3c215d252b7ad574576ff7d35aeb8a5951910528cc4a3019f19fca6cd5dd0300"
+    },
+    "PREPRINT.md": {
+      "bytes": 15006,
+      "sha256": "e3a42c02ce4fa4a112052067fe9f335a1d56eff3fc4fc6835987401a25b072e1"
+    },
+    "README.md": {
+      "bytes": 7495,
+      "sha256": "e312358ce72704faa5fc69811a879b13ac74e7c3216ac999be1ca6acdcdcc262"
+    },
+    "Solution.lean": {
+      "bytes": 921,
+      "sha256": "634c1204ed185b5cd265613f471f824b1c826078de70858dc6630b597763b28a"
+    },
+    "comparator.json": {
+      "bytes": 308,
+      "sha256": "4ab1531a580d27d06aacbf9b1bd71fdef1382c6167f787d1febb4b02a68323a9"
+    },
+    "formalization.yaml": {
+      "bytes": 7999,
+      "sha256": "9b33f05dbf5435fbd4d05866a0ce7ac7da5fe99e177d04ceb2720c8a5ff947c9"
+    },
+    "lake-manifest.json": {
+      "bytes": 3158,
+      "sha256": "0c873fd12ab5ff275bfb3f433e5bf514d9746230f2f0c6f9cfd8e2908ce89ae5"
+    },
+    "lakefile.toml": {
+      "bytes": 413,
+      "sha256": "70752ca9888b0c424ec34c7b538423b776ffd7657c712f7a338884e02b74c71a"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "sha256": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a"
+    },
+    "scripts/check-lean-sources.py": {
+      "bytes": 4057,
+      "sha256": "6919911f9905fcc9f01cac96e8c98a348a192a5550a10d127b0b3ced2d74bc5a"
+    },
+    "scripts/validate-formalization.rb": {
+      "bytes": 6215,
+      "sha256": "47eeb73febf48a2e23036e67f3223ea0562604139a7e97723c70cc4d5c269782"
+    },
+    "scripts/verify-comparator.sh": {
+      "bytes": 2363,
+      "sha256": "4fefa0e6c779448143b3164f56e96c3b6f719de67da335fa445127ab55f9b1e2"
+    }
+  }
+}
